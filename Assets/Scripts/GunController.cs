@@ -5,6 +5,7 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 public class GunController : MonoBehaviour
 {
     private const float CAN_GRAB_DISTANCE = 0.01f;
+    private const float PUMP_SNAP_DISTANCE = 0.005f;
 
     [SerializeField] private XRGrabInteractable _grabInteractable;
     [SerializeField] private GameObject _pump;
@@ -12,8 +13,10 @@ public class GunController : MonoBehaviour
 
     private Vector3 _pumpInitPosition;
     private BoxCollider _pumpCollider;
+    private bool _isPumpOpend => _pumpInitPosition.x + _maxDistance - _pump.transform.localPosition.x < PUMP_SNAP_DISTANCE;
+    private bool _isPumpClosed => _pump.transform.localPosition.x - _pumpInitPosition.x < PUMP_SNAP_DISTANCE;
     private IXRInteractor _pumpHand;
-    private Vector3 _prevPumpHandPosition;
+    private Vector3 _prevPumpHandLocalPosition;
 
     // ------------------------------
     private void Awake() => CachePump();
@@ -36,7 +39,9 @@ public class GunController : MonoBehaviour
             if (secondHand != null && CanGrabPump(secondHand.transform.position))
             {
                 _pumpHand = secondHand;
-                _prevPumpHandPosition = secondHand.transform.position;
+
+                Vector3 pumpHandPosition = secondHand.transform.position;
+                _prevPumpHandLocalPosition = _pump.transform.parent.InverseTransformPoint(pumpHandPosition);
             }
         }
         else
@@ -63,8 +68,8 @@ public class GunController : MonoBehaviour
     {
         Vector3 pumpHandPosition = _pumpHand.transform.position;
         Vector3 pumpHandLocalPosition = _pump.transform.parent.InverseTransformPoint(pumpHandPosition);
-        Vector3 prevPumpHandLocalPosition = _pump.transform.parent.InverseTransformPoint(_prevPumpHandPosition);
-        float deltaX = pumpHandLocalPosition.x - prevPumpHandLocalPosition.x;
+        
+        float deltaX = pumpHandLocalPosition.x - _prevPumpHandLocalPosition.x;
         float nextX = Mathf.Clamp(_pump.transform.localPosition.x + deltaX,
             _pumpInitPosition.x,
             _pumpInitPosition.x + _maxDistance);
@@ -74,7 +79,7 @@ public class GunController : MonoBehaviour
             _pump.transform.localPosition.z
             );
 
-        _prevPumpHandPosition = _pumpHand.transform.position;
+        _prevPumpHandLocalPosition = pumpHandLocalPosition;
     }
 
     private void CachePump()
