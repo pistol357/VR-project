@@ -13,8 +13,7 @@ public class GunController : MonoBehaviour
 
     private Vector3 _pumpInitPosition;
     private BoxCollider _pumpCollider;
-    private bool _isPumpOpend => _pumpInitPosition.x + _maxDistance - _pump.transform.localPosition.x < PUMP_SNAP_DISTANCE;
-    private bool _isPumpClosed => _pump.transform.localPosition.x - _pumpInitPosition.x < PUMP_SNAP_DISTANCE;
+    private bool _isPumpOpend;
     private IXRInteractor _pumpHand;
     private Vector3 _prevPumpHandLocalPosition;
 
@@ -55,6 +54,17 @@ public class GunController : MonoBehaviour
                 _pumpHand = null;
             }
         }
+
+        if (_pumpInitPosition.x + _maxDistance - _pump.transform.localPosition.x < PUMP_SNAP_DISTANCE
+            && !_isPumpOpend)
+        {
+            OpenPump();
+        }
+        else if (_pump.transform.localPosition.x - _pumpInitPosition.x < PUMP_SNAP_DISTANCE
+            && _isPumpOpend)
+        {
+            ClosePump();
+        }
     }
 
     private bool CanGrabPump(Vector3 handPosition)
@@ -80,6 +90,18 @@ public class GunController : MonoBehaviour
             );
 
         _prevPumpHandLocalPosition = pumpHandLocalPosition;
+    }
+
+    private void OpenPump()
+    {
+        _isPumpOpend = true;
+        Debug.Log($"탄피 배출");
+    }
+
+    private void ClosePump()
+    {
+        _isPumpOpend = false;
+        Debug.Log($"장전");
     }
 
     private void CachePump()
