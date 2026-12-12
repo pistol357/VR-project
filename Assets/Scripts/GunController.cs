@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -8,21 +9,22 @@ public class GunController : MonoBehaviour
     private const float PUMP_SNAP_DISTANCE = 0.005f;
 
     [SerializeField] private XRGrabInteractable _grabInteractable;
-    [SerializeField] private GameObject _pump;
+    [SerializeField] private Transform _pump;
     [SerializeField] private float _maxDistance;
 
     private Vector3 _pumpInitPosition;
     private BoxCollider _pumpCollider;
-    private bool _isPumpOpend;
+    private bool _isPumpOpen;
     private IXRInteractor _pumpHand;
     private Vector3 _prevPumpHandLocalPosition;
 
+    public event Action OnOpenPump;
+    public event Action OnClosePump;
+    public bool IsPumpOpen => _isPumpOpen;
+
     // ------------------------------
     private void Awake() => CachePump();
-    private void Update()
-    {
-        CheckPump();
-    }
+    private void Update() => CheckPump();
     // ------------------------------
 
     private void CheckPump()
@@ -40,7 +42,7 @@ public class GunController : MonoBehaviour
                 _pumpHand = secondHand;
 
                 Vector3 pumpHandPosition = secondHand.transform.position;
-                _prevPumpHandLocalPosition = _pump.transform.parent.InverseTransformPoint(pumpHandPosition);
+                _prevPumpHandLocalPosition = _pump.parent.InverseTransformPoint(pumpHandPosition);
             }
         }
         else
@@ -55,13 +57,11 @@ public class GunController : MonoBehaviour
             }
         }
 
-        if (_pumpInitPosition.x + _maxDistance - _pump.transform.localPosition.x < PUMP_SNAP_DISTANCE
-            && !_isPumpOpend)
+        if (_pump.localPosition.z - (_pumpInitPosition.z - _maxDistance) < PUMP_SNAP_DISTANCE && !_isPumpOpen)
         {
             OpenPump();
         }
-        else if (_pump.transform.localPosition.x - _pumpInitPosition.x < PUMP_SNAP_DISTANCE
-            && _isPumpOpend)
+        else if (_pumpInitPosition.z - _pump.localPosition.z < PUMP_SNAP_DISTANCE && _isPumpOpen)
         {
             ClosePump();
         }
@@ -77,36 +77,31 @@ public class GunController : MonoBehaviour
     private void MovePump()
     {
         Vector3 pumpHandPosition = _pumpHand.transform.position;
-        Vector3 pumpHandLocalPosition = _pump.transform.parent.InverseTransformPoint(pumpHandPosition);
-        
-        float deltaX = pumpHandLocalPosition.x - _prevPumpHandLocalPosition.x;
-        float nextX = Mathf.Clamp(_pump.transform.localPosition.x + deltaX,
-            _pumpInitPosition.x,
-            _pumpInitPosition.x + _maxDistance);
-        
-        _pump.transform.localPosition = new Vector3(nextX,
-            _pump.transform.localPosition.y,
-            _pump.transform.localPosition.z
-            );
+        Vector3 pumpHandLocalPosition = _pump.parent.InverseTransformPoint(pumpHandPosition);
+
+        float deltaZ = pumpHandLocalPosition.z - _prevPumpHandLocalPosition.z;
+        float nextZ = Mathf.Clamp(_pump.localPosition.z + deltaZ, _pumpInitPosition.z - _maxDistance, _pumpInitPosition.z);
+
+        _pump.localPosition = new Vector3(_pump.localPosition.x, _pump.localPosition.y, nextZ);
 
         _prevPumpHandLocalPosition = pumpHandLocalPosition;
     }
 
     private void OpenPump()
     {
-        _isPumpOpend = true;
-        Debug.Log($"탄피 배출");
+        _isPumpOpen = true;
+        OnOpenPump?.Invoke();
     }
 
     private void ClosePump()
     {
-        _isPumpOpend = false;
-        Debug.Log($"장전");
+        _isPumpOpen = false;
+        OnClosePump?.Invoke();
     }
 
     private void CachePump()
     {
-        _pumpInitPosition = _pump.transform.localPosition;
+        _pumpInitPosition = _pump.localPosition;
         _pumpCollider = _pump.GetComponent<BoxCollider>();
     }
 }
