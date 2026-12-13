@@ -84,6 +84,14 @@ public class MagazineController : MonoBehaviour
         Debug.Log($"삽탄. 남은 탄 : {_currentMagazineAmmo}");
     }
 
+    public bool TryFire()
+    {
+        if (!_isLoaded || _gunController.IsPumpOpen) return false;
+
+        _isLoaded = false;
+        return true;
+    }
+
     private void BindEvents()
     {
         _gunController.OnOpenPump += OpenPump;

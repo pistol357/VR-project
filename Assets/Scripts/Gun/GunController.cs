@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
@@ -20,11 +21,14 @@ public class GunController : MonoBehaviour
 
     public event Action OnOpenPump;
     public event Action OnClosePump;
+    public event Action OnActivate;
     public bool IsPumpOpen => _isPumpOpen;
 
     // ------------------------------
     private void Awake() => CachePump();
+    private void OnEnable() => BindEvents();
     private void Update() => CheckPump();
+    private void OnDisable() => UnbindEvents();
     // ------------------------------
 
     private void CheckPump()
@@ -99,9 +103,33 @@ public class GunController : MonoBehaviour
         OnClosePump?.Invoke();
     }
 
+    private void OnActivated(ActivateEventArgs args)
+    {
+        IXRInteractor firstHand = null;
+        if (_grabInteractable.interactorsSelecting.Count > 0)
+        {
+            firstHand = _grabInteractable.interactorsSelecting[0];
+        }
+
+        if(args.interactorObject == firstHand)
+        {
+            OnActivate?.Invoke();
+        }
+    }
+
     private void CachePump()
     {
         _pumpInitPosition = _pump.localPosition;
         _pumpCollider = _pump.GetComponent<BoxCollider>();
+    }
+
+    private void BindEvents()
+    {
+        _grabInteractable.activated.AddListener(OnActivated);
+    }
+
+    private void UnbindEvents()
+    {
+        _grabInteractable.activated.RemoveListener(OnActivated);
     }
 }

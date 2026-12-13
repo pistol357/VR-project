@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7624638564202691308}
   - component: {fileID: 4763192779872512929}
   - component: {fileID: 2412251313404578768}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Ammo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,7 +204,7 @@ GameObject:
   - component: {fileID: 7545743464257563861}
   - component: {fileID: 5461880789524613217}
   - component: {fileID: 2281370851947553559}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -318,7 +318,7 @@ GameObject:
   - component: {fileID: 3845720536155339057}
   - component: {fileID: 8056138541026329919}
   - component: {fileID: 2258790010741119079}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cylinder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -429,7 +429,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6258885438686366536}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Attach Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}

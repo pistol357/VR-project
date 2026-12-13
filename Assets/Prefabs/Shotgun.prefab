@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &62673082015801210
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4926868255010789090}
+  m_Layer: 7
+  m_Name: Muzzle Point
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4926868255010789090
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 62673082015801210}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.0175, z: 0.5175}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4352231418864194590}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &273405773969941598
 GameObject:
   m_ObjectHideFlags: 0
@@ -12,7 +43,7 @@ GameObject:
   - component: {fileID: 5319981606776108133}
   - component: {fileID: 8059222046951847871}
   - component: {fileID: 7046019109012839948}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -124,7 +155,7 @@ GameObject:
   - component: {fileID: 9126926728546654100}
   - component: {fileID: 5186186735301294257}
   - component: {fileID: 304204515309015361}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -234,7 +265,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2888531660324005415}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attach Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -268,7 +299,7 @@ GameObject:
   - component: {fileID: 4562096119266590799}
   - component: {fileID: 6267905927533027396}
   - component: {fileID: 4157978405506036885}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -380,7 +411,7 @@ GameObject:
   - component: {fileID: 8506671288707056581}
   - component: {fileID: 9021782304199523686}
   - component: {fileID: 5909274923155173269}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pipe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -495,8 +526,9 @@ GameObject:
   - component: {fileID: 3626728310514355456}
   - component: {fileID: 7712026012684730741}
   - component: {fileID: 4935131670374698818}
+  - component: {fileID: 2007603718877274047}
   - component: {fileID: 2596038631046815593}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Shotgun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -714,6 +746,21 @@ MonoBehaviour:
   _grabInteractable: {fileID: 3626728310514355456}
   _pump: {fileID: 284221519407040011}
   _maxDistance: 0.175
+--- !u!114 &2007603718877274047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3010727512061462385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a86a036d90c8f3146aa9d968ff32f839, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireController
+  _gunController: {fileID: 4935131670374698818}
+  _magazineController: {fileID: 2596038631046815593}
+  _muzzlePoint: {fileID: 4926868255010789090}
 --- !u!114 &2596038631046815593
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -746,7 +793,7 @@ GameObject:
   - component: {fileID: 4006841641056528309}
   - component: {fileID: 4943352194029579858}
   - component: {fileID: 5403159764902731912}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -855,7 +902,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4352231418864194590}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Barrel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -881,6 +928,7 @@ Transform:
   - {fileID: 4282356041794890647}
   - {fileID: 983721264982002779}
   - {fileID: 2922378346396123460}
+  - {fileID: 4926868255010789090}
   m_Father: {fileID: 5025916406028465625}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4920359428815140534
@@ -895,7 +943,7 @@ GameObject:
   - component: {fileID: 6824717808673139030}
   - component: {fileID: 3601004766774918188}
   - component: {fileID: 5396508188873018248}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -912,7 +960,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.035, y: 0.07, z: 0.05}
+  m_LocalScale: {x: 0.05, y: 0.07, z: 0.035}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8395641831292884432}
@@ -1004,7 +1052,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5473297392117221036}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attach Point
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1038,7 +1086,7 @@ GameObject:
   - component: {fileID: 5013655160159034381}
   - component: {fileID: 2621980741375862059}
   - component: {fileID: 5532952146609743369}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Pipe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1149,7 +1197,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8395641831292884432}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Handle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1186,7 +1234,7 @@ GameObject:
   - component: {fileID: 983721264982002779}
   - component: {fileID: 8360744749957704195}
   - component: {fileID: 5569534929703530593}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ammo Socket
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1312,7 +1360,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2922378346396123460}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Chamber Position
   m_TagString: Untagged
   m_Icon: {fileID: 0}

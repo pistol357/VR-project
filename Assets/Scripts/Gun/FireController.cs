@@ -1,0 +1,54 @@
+using UnityEngine;
+
+public class FireController : MonoBehaviour
+{
+    private const float FIRE_MAX_DISTANCE = 5f;
+    private const float INSTANCE_KILL_DISTANCE = 2.5f;
+
+    [SerializeField] private GunController _gunController;
+    [SerializeField] private MagazineController _magazineController;
+    [SerializeField] Transform _muzzlePoint;
+
+    private int _enemyMask;
+
+    // ------------------------------
+    private void Awake()
+    {
+        _enemyMask = LayerMask.GetMask("Enemy");
+    }
+    private void OnEnable() => BindEvents();
+    private void OnDisable() => UnbindEvents();
+    // ------------------------------
+
+    private void Fire()
+    {
+        if (!_magazineController.TryFire()) return;
+
+        Ray ray = new Ray(_muzzlePoint.position, _muzzlePoint.forward);
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, FIRE_MAX_DISTANCE, _enemyMask))
+        {
+            IDamageable enemy = hit.transform.GetComponentInParent<IDamageable>();
+
+            if (hit.distance < INSTANCE_KILL_DISTANCE)
+            {
+                enemy.Damage(10);
+            }
+            else
+            {
+                enemy.Damage(1);
+            }
+        }
+    }
+
+    private void BindEvents()
+    {
+        _gunController.OnActivate += Fire;
+    }
+
+    private void UnbindEvents()
+    {
+        _gunController.OnActivate -= Fire;
+    }
+}
