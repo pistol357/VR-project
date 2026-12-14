@@ -100,7 +100,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   _player: {fileID: 0}
   _navMeshAgent: {fileID: 2916829130780856026}
+  _collider: {fileID: 1592389629209109015}
   _hp: 2
+  _dropScore: 10
   _ammoPrefab: {fileID: 2742000339381926299, guid: 0a8111460b1cee54bb8fed5279962040, type: 3}
 --- !u!195 &2916829130780856026
 NavMeshAgent:

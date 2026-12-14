@@ -31,17 +31,17 @@ public class FireController : MonoBehaviour
 
         if (Physics.Raycast(ray, out hit, FIRE_MAX_DISTANCE, _enemyMask))
         {
-            IDamageable enemy = hit.transform.GetComponentInParent<IDamageable>();
+            IDamageable target = hit.transform.GetComponentInParent<IDamageable>();
 
             if (hit.distance < INSTANCE_KILL_DISTANCE)
             {
-                enemy.Damage(10);
+                target.Damage(10);
 
                 Debug.Log($"피해 10");
             }
             else
             {
-                enemy.Damage(1);
+                target.Damage(1);
 
                 Debug.Log($"피해 1");
             }

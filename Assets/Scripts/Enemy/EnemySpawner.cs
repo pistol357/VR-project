@@ -19,6 +19,8 @@ public class EnemySpawner : MonoBehaviour
 
     private void CoolDown()
     {
+        if (!GameManager.Instance.IsPlaying) return;
+
         _spawnCooldown += Time.deltaTime;
 
         if (_spawnTime < _spawnCooldown)

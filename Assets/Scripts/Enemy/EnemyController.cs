@@ -7,10 +7,13 @@ public class EnemyController : MonoBehaviour, IDamageable
 
     [SerializeField] private PlayerController _player;
     [SerializeField] private NavMeshAgent _navMeshAgent;
+    [SerializeField] private BoxCollider _collider;
     [SerializeField] private int _hp;
+    [SerializeField] private int _dropScore;
     [SerializeField] private GameObject _ammoPrefab;
 
     // ------------------------------
+    private void OnEnable() => BindEvents();
     private void OnTriggerEnter(Collider other)
     {
         PlayerController player = other.GetComponent<PlayerController>();
@@ -20,7 +23,13 @@ public class EnemyController : MonoBehaviour, IDamageable
         }
     }
     private void Update() => Move();
+    private void OnDisable() => UnbindEvents();
     // ------------------------------
+
+    public void SetPlayer(PlayerController player)
+    {
+        _player = player;
+    }
 
     private void Move()
     {
@@ -31,12 +40,7 @@ public class EnemyController : MonoBehaviour, IDamageable
     {
         target.Damage(1);
 
-        Destroy(gameObject);
-    }
-
-    public void SetPlayer(PlayerController player)
-    {
-        _player = player;
+        Return();
     }
 
     public void Damage(int damage)
@@ -52,16 +56,32 @@ public class EnemyController : MonoBehaviour, IDamageable
     private void Dead()
     {
         int count = 1;
-        if (Vector3.Distance(transform.position, _player.BodyPosition) < BONUS_DISTANCE)
+        if (Vector3.Distance(_collider.bounds.center, _player.BodyPosition) < BONUS_DISTANCE)
         {
             count++;
         }
 
         for(int i = 0; i < count; i++)
         {
+            ScoreManager.Instance.AddKillScore(_dropScore);
             GameObject ammo = Instantiate(_ammoPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.identity);
         }
 
+        Return();
+    }
+
+    private void Return()
+    {
         Destroy(gameObject);
+    }
+
+    private void BindEvents()
+    {
+        GameManager.Instance.OnGameOver += Return;
+    }
+
+    private void UnbindEvents()
+    {
+        GameManager.Instance.OnGameOver -= Return;
     }
 }
