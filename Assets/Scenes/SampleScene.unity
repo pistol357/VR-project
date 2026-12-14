@@ -1804,6 +1804,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12fa5af7a007d434f980083f6223b404, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  _player: {fileID: 413803671}
 --- !u!4 &1343204911
 Transform:
   m_ObjectHideFlags: 0
