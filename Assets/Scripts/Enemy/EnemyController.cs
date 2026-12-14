@@ -34,6 +34,11 @@ public class EnemyController : MonoBehaviour, IDamageable
         Destroy(gameObject);
     }
 
+    public void SetPlayer(PlayerController player)
+    {
+        _player = player;
+    }
+
     public void Damage(int damage)
     {
         _hp -= damage;
