@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class FireController : MonoBehaviour
 {
-    private const float FIRE_MAX_DISTANCE = 5f;
-    private const float INSTANCE_KILL_DISTANCE = 2.5f;
+    private const float FIRE_MAX_DISTANCE = 15f;
+    private const float INSTANCE_KILL_DISTANCE = 3f;
 
     [SerializeField] private GunController _gunController;
     [SerializeField] private MagazineController _magazineController;
@@ -24,6 +24,8 @@ public class FireController : MonoBehaviour
     {
         if (!_magazineController.TryFire()) return;
 
+        Debug.Log($"격발");
+
         Ray ray = new Ray(_muzzlePoint.position, _muzzlePoint.forward);
         RaycastHit hit;
 
@@ -34,10 +36,14 @@ public class FireController : MonoBehaviour
             if (hit.distance < INSTANCE_KILL_DISTANCE)
             {
                 enemy.Damage(10);
+
+                Debug.Log($"피해 10");
             }
             else
             {
                 enemy.Damage(1);
+
+                Debug.Log($"피해 1");
             }
         }
     }
