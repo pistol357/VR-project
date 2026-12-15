@@ -12,6 +12,7 @@ public class PlayerController : MonoBehaviour, IDamageable
     public Vector3 BodyPosition => _body.bounds.center;
 
     // ------------------------------
+    private void Start() => RefreshUI();
     private void Update() => UpdateLiveTime();
     // ------------------------------
 
@@ -40,5 +41,10 @@ public class PlayerController : MonoBehaviour, IDamageable
             ScoreManager.Instance.AddSurvivalScore(1);
             _liveTime--;
         }
+    }
+
+    private void RefreshUI()
+    {
+        OnDamage?.Invoke(_hp);
     }
 }

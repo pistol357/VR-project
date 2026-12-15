@@ -5,8 +5,6 @@ public class StartEnemyController : MonoBehaviour, IDamageable
 {
     [SerializeField] private GameObject _ammoPrefab;
 
-    public event Action OnDamage;
-
     public void Damage(int damage)
     {
         GameManager.Instance.StartGame();

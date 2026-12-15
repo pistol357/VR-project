@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -15,8 +16,13 @@ public class MagazineController : MonoBehaviour
 
     private bool _isChamberEmpty = true;
 
+    public event Action<int> OnMagazineChanged;
+    public event Action<bool> OnChamberChanged;
+    public int MaxMagazineAmmo => _maxMagazineAmmo;
+
     // ------------------------------
     private void OnEnable() => BindEvents();
+    private void Start() => RefreshUI();
     private void Update() => UpdateAmmoSocket();
     private void OnDisable() => UnbindEvents();
     // ------------------------------
@@ -40,6 +46,8 @@ public class MagazineController : MonoBehaviour
         {
             ClearChamber();
         }
+
+        OnChamberChanged?.Invoke(_isLoaded);
     }
 
     private void ClearChamber()
@@ -71,6 +79,9 @@ public class MagazineController : MonoBehaviour
             _isChamberEmpty = false;
         }
 
+        OnMagazineChanged?.Invoke(_currentMagazineAmmo);
+        OnChamberChanged?.Invoke(_isLoaded);
+
         Debug.Log($"장전. 남은 탄 : {_currentMagazineAmmo}");
     }
 
@@ -81,6 +92,8 @@ public class MagazineController : MonoBehaviour
 
         _currentMagazineAmmo++;
 
+        OnMagazineChanged?.Invoke(_currentMagazineAmmo);
+
         Debug.Log($"삽탄. 남은 탄 : {_currentMagazineAmmo}");
     }
 
@@ -89,6 +102,9 @@ public class MagazineController : MonoBehaviour
         if (!_isLoaded || _gunController.IsPumpOpen) return false;
 
         _isLoaded = false;
+
+        OnChamberChanged?.Invoke(_isLoaded);
+
         return true;
     }
 
@@ -102,5 +118,11 @@ public class MagazineController : MonoBehaviour
     {
         _gunController.OnOpenPump -= OpenPump;
         _gunController.OnClosePump -= ClosePump;
+    }
+
+    private void RefreshUI()
+    {
+        OnMagazineChanged?.Invoke(_currentMagazineAmmo);
+        OnChamberChanged?.Invoke(_isLoaded);
     }
 }

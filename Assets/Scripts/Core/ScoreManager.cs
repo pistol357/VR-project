@@ -8,13 +8,14 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private int _totalScore;
 
     public static ScoreManager Instance { get; private set; }
-    public event Action<int> OnScoreChange;
+    public event Action<int> OnScoreChanged;
     public int SurvivalScore => _survivalScore;
     public int KillScore => _killScore;
     public int TotalScore => _totalScore;
 
     // ------------------------------
     private void Awake() => SetSingleton();
+    private void Start() => ResetScore();
     // ------------------------------
 
     public void AddSurvivalScore(int score)
@@ -32,13 +33,13 @@ public class ScoreManager : MonoBehaviour
     private void AddScore(int score)
     {
         _totalScore += score;
-        OnScoreChange?.Invoke(_totalScore);
+        OnScoreChanged?.Invoke(_totalScore);
     }
 
     public void ResetScore()
     {
         _survivalScore = _killScore = _totalScore = 0;
-        OnScoreChange?.Invoke(_totalScore);
+        OnScoreChanged?.Invoke(_totalScore);
     }
 
     private void SetSingleton()

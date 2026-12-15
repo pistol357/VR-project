@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private bool _isPlaying;
 
     public static GameManager Instance { get; private set; }
+    public event Action OnGameStart;
     public event Action OnGameOver;
     public bool IsPlaying => _isPlaying;
 
@@ -20,6 +21,7 @@ public class GameManager : MonoBehaviour
     {
         _isPlaying = true;
         ScoreManager.Instance.ResetScore();
+        OnGameStart?.Invoke();
     }
 
     public void GameOver()
