@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class EnemyController : MonoBehaviour, IDamageable
+public class EnemyController : MonoBehaviour, IDamageable, IPoolable
 {
     private const float BONUS_DISTANCE = 1.5f;
 
@@ -11,6 +11,14 @@ public class EnemyController : MonoBehaviour, IDamageable
     [SerializeField] private int _hp;
     [SerializeField] private int _dropScore;
     [SerializeField] private GameObject _ammoPrefab;
+
+    public ObjectType Type
+    {
+        get
+        {
+            return ObjectType.Enemy;
+        }
+    }
 
     // ------------------------------
     private void OnEnable() => BindEvents();
