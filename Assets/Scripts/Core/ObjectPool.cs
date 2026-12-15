@@ -8,6 +8,7 @@ public class ObjectPool : MonoBehaviour
     [SerializeField] private List<GameObject> _prefabList;
 
     private static ObjectPool _instance;
+    private Dictionary<ObjectType, Stack<GameObject>> _poolDict;
     private Stack<GameObject> _pool;
     private int _poolSize;
 
@@ -54,6 +55,19 @@ public class ObjectPool : MonoBehaviour
 
     private void CreatePool()
     {
+        for (int i = 0; i < _prefabList.Count; i++)
+        {
+            Stack<GameObject> pool = new Stack<GameObject>(INIT_POOL_SIZE);
 
+            for (int j = 0; j < INIT_POOL_SIZE; j++)
+            {
+                GameObject go = Instantiate(_prefabList[i]);
+                go.SetActive(false);
+
+                _pool.Push(go);
+            }
+
+            _poolDict = new();
+        }
     }
 }
