@@ -20,9 +20,9 @@ public class FireController : MonoBehaviour
     private void OnDisable() => UnbindEvents();
     // ------------------------------
 
-    private void Fire()
+    private bool Fire()
     {
-        if (!_magazineController.TryFire()) return;
+        if (!_magazineController.TryFire()) return false;
 
         Debug.Log($"격발");
 
@@ -46,6 +46,8 @@ public class FireController : MonoBehaviour
                 Debug.Log($"피해 1");
             }
         }
+
+        return true;
     }
 
     private void BindEvents()

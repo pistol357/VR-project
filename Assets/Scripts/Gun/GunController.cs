@@ -16,25 +16,36 @@ public class GunController : MonoBehaviour
     private Vector3 _pumpInitPosition;
     private BoxCollider _pumpCollider;
     private bool _isPumpOpen;
+    private IXRInteractor _gunHand;
     private IXRInteractor _pumpHand;
     private Vector3 _prevPumpHandLocalPosition;
 
     public event Action OnOpenPump;
     public event Action OnClosePump;
-    public event Action OnActivate;
+    public event Func<bool> OnActivate;
     public bool IsPumpOpen => _isPumpOpen;
 
     // ------------------------------
     private void Awake() => CachePump();
     private void OnEnable() => BindEvents();
-    private void Update() => CheckPump();
+    private void Update() => CheckGun();
     private void OnDisable() => UnbindEvents();
     // ------------------------------
 
-    private void CheckPump()
+    private void CheckGun()
     {
+        IXRInteractor firstHand = null;
+        if (0 <_grabInteractable.interactorsSelecting.Count)
+        {
+            firstHand = _grabInteractable.interactorsSelecting[0];
+        }
+
+        if (firstHand == null) return;
+
+        _gunHand = firstHand;
+
         IXRInteractor secondHand = null;
-        if (_grabInteractable.interactorsSelecting.Count >= 2)
+        if (1 < _grabInteractable.interactorsSelecting.Count)
         {
             secondHand = _grabInteractable.interactorsSelecting[1];
         }
@@ -94,26 +105,30 @@ public class GunController : MonoBehaviour
     private void OpenPump()
     {
         _isPumpOpen = true;
+        (_pumpHand as XRBaseInputInteractor).SendHapticImpulse(0.3f, 0.1f);
         OnOpenPump?.Invoke();
     }
 
     private void ClosePump()
     {
         _isPumpOpen = false;
+        (_pumpHand as XRBaseInputInteractor).SendHapticImpulse(0.3f, 0.1f);
         OnClosePump?.Invoke();
     }
 
     private void OnActivated(ActivateEventArgs args)
     {
-        IXRInteractor firstHand = null;
-        if (_grabInteractable.interactorsSelecting.Count > 0)
+        if(args.interactorObject == _gunHand)
         {
-            firstHand = _grabInteractable.interactorsSelecting[0];
-        }
-
-        if(args.interactorObject == firstHand)
-        {
-            OnActivate?.Invoke();
+            if (OnActivate?.Invoke() == true)
+            {
+                (_gunHand as XRBaseInputInteractor).SendHapticImpulse(1f, 0.1f);
+                (_pumpHand as XRBaseInputInteractor)?.SendHapticImpulse(0.5f, 0.1f);
+            }
+            else
+            {
+                (_gunHand as XRBaseInputInteractor).SendHapticImpulse(0.3f, 0.05f);
+            }
         }
     }
 
