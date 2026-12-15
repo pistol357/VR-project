@@ -3,7 +3,7 @@ using UnityEngine;
 public class LobbyObjectController : MonoBehaviour
 {
     // ------------------------------
-    private void Start() => BindEvents();
+    private void OnEnable() => BindEvents();
     private void OnDisable() => UnbindEvents();
     // ------------------------------
 
@@ -19,6 +19,8 @@ public class LobbyObjectController : MonoBehaviour
 
     private void UnbindEvents()
     {
+        if (GameManager.Instance == null) return;
+
         GameManager.Instance.OnGameStart -= Return;
     }
 }

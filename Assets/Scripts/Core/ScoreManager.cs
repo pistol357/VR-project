@@ -7,7 +7,20 @@ public class ScoreManager : MonoBehaviour
     [SerializeField] private int _killScore;
     [SerializeField] private int _totalScore;
 
-    public static ScoreManager Instance { get; private set; }
+    private static ScoreManager _instance;
+
+    public static ScoreManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<ScoreManager>();
+            }
+
+            return _instance;
+        }
+    }
     public event Action<int> OnScoreChanged;
     public int SurvivalScore => _survivalScore;
     public int KillScore => _killScore;
@@ -44,13 +57,13 @@ public class ScoreManager : MonoBehaviour
 
     private void SetSingleton()
     {
-        if (Instance != null && Instance != this)
+        if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        _instance = this;
         DontDestroyOnLoad(gameObject);
     }
 }

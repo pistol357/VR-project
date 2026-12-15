@@ -22,7 +22,6 @@ public class ResultUIController : MonoBehaviour
     private void LoadGameScene()
     {
         SceneManager.LoadScene(GAME_SCENE);
-        ScoreManager.Instance.ResetScore();
     }
 
     private void ExitGame()

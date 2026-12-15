@@ -8,7 +8,20 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private bool _isPlaying;
 
-    public static GameManager Instance { get; private set; }
+    private static GameManager _instance;
+
+    public static GameManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindFirstObjectByType<GameManager>();
+            }
+
+            return _instance;
+        }
+    }
     public event Action OnGameStart;
     public event Action OnGameOver;
     public bool IsPlaying => _isPlaying;
@@ -33,13 +46,13 @@ public class GameManager : MonoBehaviour
 
     private void SetSingleton()
     {
-        if (Instance != null && Instance != this)
+        if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        _instance = this;
         DontDestroyOnLoad(gameObject);
     }
 }

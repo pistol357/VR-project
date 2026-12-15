@@ -8,7 +8,8 @@ public class PlayerUIController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _scoreUI;
 
     // ------------------------------
-    private void Start() => BindEvents();
+    private void OnEnable() => BindEvents();
+    private void Start() => OnStart();
     private void OnDisable() => UnbindEvents();
     // ------------------------------
 
@@ -28,6 +29,11 @@ public class PlayerUIController : MonoBehaviour
         _scoreUI.text = $"Score : {score}";
     }
 
+    private void OnStart()
+    {
+        ScoreManager.Instance.ResetScore();
+    }
+
     private void BindEvents()
     {
         _player.OnDamage += RefreshHpUI;
@@ -37,6 +43,9 @@ public class PlayerUIController : MonoBehaviour
     private void UnbindEvents()
     {
         _player.OnDamage -= RefreshHpUI;
+
+        if (ScoreManager.Instance == null) return;
+
         ScoreManager.Instance.OnScoreChanged -= RefreshScoreUI;
     }
 }

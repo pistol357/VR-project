@@ -82,6 +82,8 @@ public class EnemyController : MonoBehaviour, IDamageable
 
     private void UnbindEvents()
     {
+        if (GameManager.Instance == null) return;
+
         GameManager.Instance.OnGameOver -= Return;
     }
 }
